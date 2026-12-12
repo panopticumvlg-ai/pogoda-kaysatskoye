@@ -1,4 +1,4 @@
-const VERSION='v1.8';
+const VERSION='v1.9';
 const PLACES=[
  {name:'Кайсацкое',lat:49.74125,lon:46.85091},
  {name:'Эльтон',lat:49.1273,lon:46.84703},
@@ -41,7 +41,11 @@ async function load(){
       const keys=Object.keys(o);
       const baseKeys=[...new Set(keys.map(k=>k.replace(/_(best_match|ecmwf_ifs|icon_seamless)$/,'')))];
       for(const bk of baseKeys){
-        if(bk==='time'||bk==='sunrise'||bk==='sunset') continue;
+        if(bk==='time') continue;
+        if(bk==='sunrise'||bk==='sunset'){
+          if(!o[bk]){ for(const m of MODELS){ if(o[bk+'_'+m]){o[bk]=o[bk+'_'+m];break} } }
+          continue;
+        }
         if(keys.includes(bk)) continue;
         const n=o.time.length;
         const avg=new Array(n).fill(null);
