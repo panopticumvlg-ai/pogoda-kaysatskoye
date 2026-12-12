@@ -20,14 +20,14 @@ h2 .ico{width:22px;height:22px;border-radius:6px;display:grid;place-items:center
 @keyframes fade{from{opacity:0;transform:translateY(4px)}}
 .hint{color:#6d84a8;font-size:11px;text-align:center;margin-top:-6px}
 .scroll{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 14px;scrollbar-width:none;scroll-snap-type:x mandatory}.scroll::-webkit-scrollbar{display:none}
-.day{min-width:150px;max-width:150px;scroll-snap-align:start;background:linear-gradient(160deg,#16233c,#111c30);border:1px solid #243659;border-radius:16px;padding:12px;animation:rise .35s ease both}
+.day{min-width:320px;max-width:320px;scroll-snap-align:start;background:linear-gradient(160deg,#16233c,#111c30);border:1px solid #243659;border-radius:16px;padding:12px;display:grid;grid-template-columns:110px 1fr;gap:10px;animation:rise .35s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .day.today{border-color:#3d7fe0;box-shadow:0 0 0 1px #3d7fe044}
 .dname{font-weight:750;font-size:14px}.ddate{color:#8ea6cc;font-size:11px}
 .wico{font-size:30px;line-height:1;margin:8px 0 4px}
 .tmax{font-size:22px;font-weight:800}.tmin{color:#8ea6cc;font-size:13px;margin-left:4px}
 .desc{color:#a9bde0;font-size:11px;min-height:28px;margin:4px 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px;font-size:11px;color:#9fb4d8}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;font-size:11px;color:#9fb4d8}
 .grid b{color:#dce8ff;font-weight:650}
 .note{color:#8ea6cc;font-size:11px;padding:16px 2px}
 .err{background:#3a1620;border:1px solid #7a2c40;color:#ffd9e2;padding:14px;border-radius:14px;margin:10px 0}
@@ -38,5 +38,5 @@ footer{color:#6d84a8;font-size:11px;text-align:center;padding:18px 0}
 <div id="app"><div class="note">Загрузка прогноза…</div></div>
 <div class="hint">← листай дни →</div>
 <div class="err" id="err" hidden></div>
-<footer id="foot">обновлено — · v1.1</footer>
+<footer id="foot">обновлено — · v1.2</footer>
 <script src="app.js"></script></body></html>
