@@ -1,4 +1,4 @@
-const VERSION='v1.7';
+const VERSION='v1.8';
 const PLACES=[
  {name:'Кайсацкое',lat:49.74125,lon:46.85091},
  {name:'Эльтон',lat:49.1273,lon:46.84703},
@@ -26,12 +26,43 @@ async function load(){
     longitude:PLACES.map(x=>x.lon).join(','),
     daily:'weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,sunrise,sunset,uv_index_max',
     hourly:'relative_humidity_2m,apparent_temperature,pressure_msl,cloud_cover,visibility,wind_speed_10m,precipitation',
-    timezone:'Europe/Volgograd',forecast_days:'7',wind_speed_unit:'ms'
+    timezone:'Europe/Volgograd',forecast_days:'7',wind_speed_unit:'ms',
+    models:'ecmwf_ifs,best_match,icon_seamless'
   });
   const res=await fetch('https://api.open-meteo.com/v1/forecast?'+p);
   if(!res.ok)throw new Error('HTTP '+res.status);
   const raw=await res.json();
-  return Array.isArray(raw)?raw:[raw];
+  const arr=Array.isArray(raw)?raw:[raw];
+  // объединяем модели: среднее по числовым полям, weather_code — от best_match/ecmwf по очереди
+  const MODELS=['best_match','ecmwf_ifs','icon_seamless'];
+  for(const loc of arr){
+    for(const part of ['daily','hourly']){
+      const o=loc[part]; if(!o) continue;
+      const keys=Object.keys(o);
+      const baseKeys=[...new Set(keys.map(k=>k.replace(/_(best_match|ecmwf_ifs|icon_seamless)$/,'')))];
+      for(const bk of baseKeys){
+        if(bk==='time'||bk==='sunrise'||bk==='sunset') continue;
+        if(keys.includes(bk)) continue;
+        const n=o.time.length;
+        const avg=new Array(n).fill(null);
+        let any=false;
+        for(let j=0;j<n;j++){
+          let s=0,c=0;
+          for(const m of MODELS){
+            const v=o[bk+'_'+m]&&o[bk+'_'+m][j];
+            if(typeof v==='number'){s+=v;c++}
+          }
+          if(c){avg[j]=s/c;any=true}
+        }
+        if(any) o[bk]=avg;
+      }
+      // weather_code: берём первую модель где его дали
+      if(!o.weather_code){
+        for(const m of MODELS){ if(o['weather_code_'+m]){o.weather_code=o['weather_code_'+m];break} }
+      }
+    }
+  }
+  return arr;
 }
 function renderChart(h,dayIdx){
   const temps=[];
