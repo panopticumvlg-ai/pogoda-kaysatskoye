@@ -1,4 +1,4 @@
-const VERSION='v1.2';
+const VERSION='v1.3';
 const PLACES=[
  {name:'Кайсацкое',lat:49.74125,lon:46.85091},
  {name:'Эльтон',lat:49.1273,lon:46.84703},
@@ -50,7 +50,7 @@ function placeHTML(place,d){
     const mid=hourlyAt(h,i,12);
     const cards_html=`<div class="day ${i===0?'today':''}">
       <div class="left">
-        <div class="dname">${i===0?'Сегодня':DAYS[dt.getDay()]}</div>
+        <div class="dname">${i===0?'Сегодня':i===1?'Завтра':DAYS[dt.getDay()]}</div>
         <div class="ddate">${dt.getDate()} ${MONTH[dt.getMonth()]}</div>
         <div class="wico">${ico}</div>
         <div><span class="tmax">${f(day.temperature_2m_max[i],0)}°</span><span class="tmin">${f(day.temperature_2m_min[i],0)}°</span></div>
