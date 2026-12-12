@@ -1,4 +1,4 @@
-const VERSION='v1.0';
+const VERSION='v1.1';
 const PLACES=[
  {name:'Кайсацкое',lat:49.74125,lon:46.85091},
  {name:'Эльтон',lat:49.1273,lon:46.84703},
@@ -72,12 +72,21 @@ function placeHTML(place,d){
     </div>`;
     cards+=cards_html;
   }
-  return `<h2><span class="ico">📍</span>${place.name}</h2><div class="scroll">${cards}</div>`;
+  return `<div class="scroll">${cards}</div>`;
+}
+let current=0, DATA=null;
+function setTab(i){
+  current=i;
+  document.querySelectorAll('.tab').forEach((t,n)=>t.classList.toggle('on',n===i));
+  document.querySelectorAll('.pane').forEach((p,n)=>p.classList.toggle('on',n===i));
 }
 (async()=>{
   try{
-    const data=await load();
-    document.getElementById('app').innerHTML=PLACES.map((p,i)=>placeHTML(p,data[i])).join('');
+    DATA=await load();
+    const tabs=document.getElementById('tabs');
+    tabs.innerHTML=PLACES.map((p,i)=>`<div class="tab ${i===0?'on':''}" data-i="${i}">${p.name}</div>`).join('');
+    tabs.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setTab(+t.dataset.i)));
+    document.getElementById('app').innerHTML=DATA.map((d,i)=>`<div class="pane ${i===0?'on':''}">${placeHTML(PLACES[i],d)}</div>`).join('');
     document.getElementById('foot').textContent='обновлено '+new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '+VERSION;
     if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   }catch(e){
