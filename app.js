@@ -1,4 +1,4 @@
-const VERSION='v1.3';
+const VERSION='v1.4';
 const PLACES=[
  {name:'Кайсацкое',lat:49.74125,lon:46.85091},
  {name:'Эльтон',lat:49.1273,lon:46.84703},
@@ -57,7 +57,6 @@ function placeHTML(place,d){
         <div class="desc">${desc}</div>
       </div>
       <div class="right">
-      ${renderChart(h,i)}
       <div class="grid">
         <div>🌡️ ощущ. <b>${f(day.apparent_temperature_max[i],0)}°/${f(day.apparent_temperature_min[i],0)}°</b></div>
         <div>💧 влаж. <b>${f(h.relative_humidity_2m[mid])}%</b></div>
