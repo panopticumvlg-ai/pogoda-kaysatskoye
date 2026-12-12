@@ -19,8 +19,8 @@ h2 .ico{width:22px;height:22px;border-radius:6px;display:grid;place-items:center
 .pane{display:none}.pane.on{display:block;animation:fade .25s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}}
 .hint{color:#6d84a8;font-size:11px;text-align:center;margin-top:-6px}
-.scroll{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 14px;scrollbar-width:none;scroll-snap-type:x mandatory}.scroll::-webkit-scrollbar{display:none}
-.day{min-width:560px;max-width:560px;min-height:118px;scroll-snap-align:start;background:linear-gradient(160deg,#16233c,#111c30);border:1px solid #243659;border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:145px 1fr;gap:12px;align-items:center;animation:rise .35s ease both}
+.scroll{display:flex;flex-direction:column;gap:10px;padding:8px 0 14px}.scroll::-webkit-scrollbar{display:none}
+.day{width:100%;min-height:130px;background:linear-gradient(160deg,#16233c,#111c30);border:1px solid #243659;border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;animation:rise .35s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .day.today{border-color:#3d7fe0;box-shadow:0 0 0 1px #3d7fe044}
 .dname{font-weight:750;font-size:14px}.ddate{color:#8ea6cc;font-size:11px}
@@ -36,7 +36,7 @@ footer{color:#6d84a8;font-size:11px;text-align:center;padding:18px 0}
 <header><img class="logo" src="icons/icon-192.png" alt=""><div><h1><span class="live"></span>Погода на неделю</h1><div class="sub">Кайсацкое · Эльтон · Палласовка</div></div></header>
 <nav class="tabs" id="tabs"></nav>
 <div id="app"><div class="note">Загрузка прогноза…</div></div>
-<div class="hint">← листай дни →</div>
+
 <div class="err" id="err" hidden></div>
-<footer id="foot">обновлено — · v1.4</footer>
+<footer id="foot">обновлено — · v1.5</footer>
 <script src="app.js"></script></body></html>
