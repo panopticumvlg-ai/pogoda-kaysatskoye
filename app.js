@@ -1,4 +1,4 @@
-const VERSION='v1.1';
+const VERSION='v1.2';
 const PLACES=[
  {name:'Кайсацкое',lat:49.74125,lon:46.85091},
  {name:'Эльтон',lat:49.1273,lon:46.84703},
@@ -49,11 +49,14 @@ function placeHTML(place,d){
     const h=d.hourly;
     const mid=hourlyAt(h,i,12);
     const cards_html=`<div class="day ${i===0?'today':''}">
-      <div class="dname">${i===0?'Сегодня':DAYS[dt.getDay()]}</div>
-      <div class="ddate">${dt.getDate()} ${MONTH[dt.getMonth()]}</div>
-      <div class="wico">${ico}</div>
-      <div><span class="tmax">${f(day.temperature_2m_max[i],0)}°</span><span class="tmin">${f(day.temperature_2m_min[i],0)}°</span></div>
-      <div class="desc">${desc}</div>
+      <div class="left">
+        <div class="dname">${i===0?'Сегодня':DAYS[dt.getDay()]}</div>
+        <div class="ddate">${dt.getDate()} ${MONTH[dt.getMonth()]}</div>
+        <div class="wico">${ico}</div>
+        <div><span class="tmax">${f(day.temperature_2m_max[i],0)}°</span><span class="tmin">${f(day.temperature_2m_min[i],0)}°</span></div>
+        <div class="desc">${desc}</div>
+      </div>
+      <div class="right">
       ${renderChart(h,i)}
       <div class="grid">
         <div>🌡️ ощущ. <b>${f(day.apparent_temperature_max[i],0)}°/${f(day.apparent_temperature_min[i],0)}°</b></div>
@@ -68,6 +71,7 @@ function placeHTML(place,d){
         <div>👁 вид. <b>${f(h.visibility[mid]/1000,1)} км</b></div>
         <div>☀️ УФ <b>${f(day.uv_index_max[i],1)}</b></div>
         <div>🌅/🌇 <b>${day.sunrise[i].slice(11)}/${day.sunset[i].slice(11)}</b></div>
+      </div>
       </div>
     </div>`;
     cards+=cards_html;
