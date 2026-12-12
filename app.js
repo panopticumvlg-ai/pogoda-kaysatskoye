@@ -1,4 +1,4 @@
-const VERSION='v1.5';
+const VERSION='v1.6';
 const PLACES=[
  {name:'Кайсацкое',lat:49.74125,lon:46.85091},
  {name:'Эльтон',lat:49.1273,lon:46.84703},
